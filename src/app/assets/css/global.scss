@@ -1,0 +1,90 @@
+:root {
+  --customGreen: #84cc16;
+	--customRed: #f05252;
+	--primary-background: #ffffff; /* this is gray-100 */
+  --primary-foreground: #1f2937; /* this is gray-800 */
+  --secondary-background: #1f2937; /* this is gray-100 */
+  --secondary-foreground: #f3f3f3; /* this is gray-800 */
+	--primary: #1f2937;
+	--primary-hover: #84cc16;
+	--primary-text: #1f2937;
+}
+.defaultButton {
+
+  @apply px-4 py-2 rounded-lg text-white bg-primaryBackground;  
+  
+  &:hover {
+    background-color: var(--primary-hover);
+		color: var(--primary-text)
+  }
+}
+
+.page {
+	&_container {
+			@apply m-auto p-2  max-w-[1170px];
+	}
+}
+
+.drawer {
+	&_navigation {
+		&-container {
+			@apply p-2  max-w-[1170px];
+		}
+	}
+}
+ 
+section {
+	@extend .page_container;
+}
+
+nav#sidebar {
+	@apply w-full sm:max-w-[300px] border-b border-b-gray-300 mb-8 sm:border-none;
+	ul.profile_menu {
+		@apply flex flex-wrap justify-start;
+	}
+	ul.profile_menu li {
+		@apply w-[150px]  flex justify-start;
+	}
+	ul.profile_menu li a {
+		@apply  text-xs sm:text-sm hover:bg-customGreen hover:bg-gray-200;
+	}
+	ul.profile_menu li a:hover {
+		@apply cursor-pointer;
+	}
+	ul.profile_menu li a[data-testid="current_page"] {
+		@apply bg-customGreen cursor-default;
+	}
+	ul.profile_menu li a.user-exit svg {
+		@apply fill-customRed;
+ 	}
+	 ul.profile_menu li a svg {
+		@apply w-4 h-4;
+	 }
+	ul.profile_menu li:first-child {
+		width: 100%;
+	}
+}
+
+[data-testid="mainNav_title"] h5 {
+	@apply mb-0;
+}
+
+button[data-testid="close-drawer"] {
+	@apply relative end-0 top-0;
+}
+
+button[data-testid="close-drawer"]:hover {
+	@apply bg-customGreen;
+}
+
+[data-testid="mainNav_title"]  {
+	@apply flex items-center justify-between;
+}
+
+#authTabs {
+	@apply gap-4;
+}
+
+#authTabs button:focus {
+	@apply ring-offset-2 ring-2 ring-customGreen;
+}
