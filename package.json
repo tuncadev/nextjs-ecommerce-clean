@@ -1,0 +1,40 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "db:init": "node config/setupDb.js",
+    "dev": "NEXT_DISABLE_TURBOPACK=1 next dev -p 3001",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "predev": "npm run db:init",
+    "prebuild": "npm run db:init",
+    "prestart": "npm run db:init"
+  },
+  "dependencies": {
+    "@next/env": "^15.1.6",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "flowbite-react": "^0.10.2",
+    "ioredis": "^5.5.0",
+    "js-cookie": "^3.0.5",
+    "next": "15.2.4",
+    "node-fetch": "^3.3.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.4",
+    "redis": "^4.7.0",
+    "swr": "^2.3.2",
+    "ua-parser-js": "^2.0.2",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9",
+    "eslint-config-next": "15.1.6",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17"
+  }
+}
